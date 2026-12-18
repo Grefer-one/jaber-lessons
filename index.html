@@ -1,0 +1,106 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#ff8e53">
+<meta name="description" content="قالب متعدد المواد لإعداد بطاقات الدروس ومشاركتها وطباعتها">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" type="image/png" sizes="192x192" href="icon-192.png">
+<link rel="apple-touch-icon" href="icon-192.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="قالب الدروس">
+<title>قالب متعدد المواد</title>
+<style>
+:root{--orange:#ff8e53;--orange-dark:#e66f33;--blue:#2d5fa8;--blue-light:#4a90e2;--ink:#203047;--muted:#66758a;--line:#d9e0e8;--surface:#fff;--bg:#f3f6fa}
+*{box-sizing:border-box}body{margin:0;padding:16px;font-family:Tahoma,Arial,sans-serif;background:var(--bg);color:var(--ink);line-height:1.55}
+.app{width:min(100%,760px);margin:auto}.top{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:16px}.top h1{font-size:clamp(21px,5vw,28px);margin:0}.tag{font-size:12px;color:var(--muted)}
+.panel{background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:16px;margin-bottom:16px;box-shadow:0 4px 16px #1b35500a}
+h2{font-size:18px;margin:0 0 12px}label{display:block;font-weight:700;margin:12px 0 5px}input,select,textarea{font:inherit;width:100%;padding:13px;border:1px solid #bcc8d6;border-radius:10px;background:#fff;color:var(--ink);font-size:16px;min-height:48px}textarea{min-height:112px;resize:vertical}
+.field-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}.subject-card{border:1px solid var(--line);border-radius:12px;padding:12px;margin-top:12px;background:#fbfcfe}.subject-head{display:flex;align-items:center;justify-content:space-between;gap:10px}.subject-head label{margin:0}.subject-head button{width:auto;margin:0;padding:8px 12px;background:#fff;color:#a33;border:1px solid #e7bcbc;font-size:13px}
+button{font:inherit;border:0;border-radius:11px;padding:13px 16px;min-height:48px;cursor:pointer;font-weight:700;background:var(--blue);color:#fff}button:active{transform:translateY(1px)}button.secondary{background:#eaf1fa;color:var(--blue)}button.orange{background:var(--orange);color:#fff}button.green{background:#16864b;color:#fff}button:disabled{opacity:.45;cursor:not-allowed}
+.actions{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:14px}.actions .wide{grid-column:1/-1}.hint{font-size:13px;color:var(--muted);margin:10px 0 0}
+.preview-wrap{overflow-x:auto;padding-bottom:4px}#templateBox{width:100%;max-width:560px;margin:0 auto;background:var(--orange);padding:12px;border-radius:16px;color:#fff;box-shadow:0 6px 18px #23364d18}.out-row{display:flex;gap:8px;margin-bottom:10px}.label-box{width:110px;flex:0 0 110px;background:var(--blue);padding:10px 6px;border-radius:10px;text-align:center;font-weight:700}.value-box{flex:1;min-width:0;background:var(--blue-light);padding:10px;border-radius:10px;text-align:center;overflow-wrap:anywhere}.subject-block{background:var(--blue-light);padding:14px;border-radius:13px;margin-top:11px}.subject-title{font-weight:700;text-align:center;padding:7px 5px;border:2px dashed #fff;border-radius:9px;margin-bottom:10px}.subject-content{white-space:pre-wrap;overflow-wrap:anywhere;font-size:16px;min-height:1em}.empty-preview{text-align:center;padding:22px 10px;color:#fff;background:#ffffff22;border-radius:10px}
+footer{text-align:center;color:var(--muted);font-size:12px;padding:4px 0 18px}
+@media(max-width:520px){body{padding:10px}.panel{padding:13px;border-radius:14px}.field-grid{grid-template-columns:1fr}.actions{grid-template-columns:1fr}.actions .wide{grid-column:auto}.label-box{width:88px;flex-basis:88px;padding:9px 4px;font-size:14px}.value-box{padding:9px 7px}#templateBox{padding:10px}.subject-block{padding:11px}}
+@media print{body{background:#fff;padding:0}.top,.form-panel,.preview-panel h2,.preview-panel .hint,footer{display:none!important}.app,.preview-panel{width:100%;margin:0;padding:0;border:0;box-shadow:none}.preview-wrap{overflow:visible}#templateBox{max-width:100%;width:100%;box-shadow:none;break-inside:avoid}}
+</style>
+</head>
+<body>
+<main class="app">
+<header class="top"><div><h1>قالب متعدد المواد</h1><div class="tag">إعداد بطاقات الدروس ومشاركتها</div></div><span class="tag">نسخة الهاتف</span></header>
+<section class="panel form-panel">
+<h2>إدخال المعلومات</h2>
+<div class="field-grid"><div><label for="inpDate">التاريخ</label><input type="date" id="inpDate"></div><div><label for="inpLevel">المستوى</label><input type="text" id="inpLevel" placeholder="مثال: الرابع ابتدائي"></div></div>
+<hr style="border:0;border-top:1px solid var(--line);margin:18px 0">
+<h2>مواد الدرس</h2><div id="subjectsArea"></div>
+<div class="actions"><button type="button" class="secondary wide" id="addSubject">＋ إضافة مادة</button><button type="button" class="orange wide" id="updatePreview">تحديث المعاينة</button></div>
+<p class="hint">يمكن إضافة ثلاث مواد كحد أقصى. اكتب مضمون كل مادة ثم حدّث المعاينة.</p>
+</section>
+<section class="panel preview-panel">
+<h2>معاينة القالب</h2>
+<div class="preview-wrap"><div id="templateBox">
+<div class="out-row"><div class="label-box">التاريخ</div><div class="value-box" id="outDate">---</div></div>
+<div class="out-row"><div class="label-box">المستوى</div><div class="value-box" id="outLevel">---</div></div>
+<div id="subjectsOutput"><div class="empty-preview">ستظهر مواد الدرس هنا بعد تحديث المعاينة.</div></div>
+</div></div>
+<div class="actions">
+<button type="button" class="secondary" id="downloadImage">تحميل JPG</button>
+<button type="button" class="green" id="shareImage">مشاركة الصورة</button>
+<button type="button" class="orange wide" id="printPage">طباعة</button>
+</div>
+<p class="hint" id="shareHint">زر المشاركة يفتح قائمة المشاركة في الهاتف؛ اختر WhatsApp لإرسال الصورة.</p>
+</section>
+<footer>يمكن تثبيت التطبيق على الشاشة الرئيسية بعد استضافته عبر HTTPS.</footer>
+</main>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+<script>
+'use strict';
+let subjectCount=0;
+const subjectsArea=document.getElementById('subjectsArea');
+const subjectOptions=[['العربية','اللغة العربية'],['الفرنسية','اللغة الفرنسية'],['الإنجليزية','اللغة الإنجليزية']];
+function addSubject(){
+ if(subjectCount>=3){alert('يمكن إضافة 3 مواد كحد أقصى.');return;}
+ subjectCount++;
+ const card=document.createElement('div');card.className='subject-card';card.dataset.subject='true';
+ const head=document.createElement('div');head.className='subject-head';
+ const label=document.createElement('label');label.textContent='المادة '+subjectCount;
+ const remove=document.createElement('button');remove.type='button';remove.textContent='حذف المادة';remove.addEventListener('click',()=>{card.remove();renumberSubjects();});
+ head.append(label,remove);
+ const select=document.createElement('select');select.className='subjectName';select.setAttribute('aria-label','اختيار المادة');
+ subjectOptions.forEach(([value,text])=>{const opt=document.createElement('option');opt.value=value;opt.textContent=text;select.appendChild(opt);});
+ const contentLabel=document.createElement('label');contentLabel.textContent='مضمون المادة';
+ const textarea=document.createElement('textarea');textarea.className='subjectContentInput';textarea.placeholder='اكتب مضمون الدرس هنا...';
+ card.append(head,select,contentLabel,textarea);subjectsArea.appendChild(card);renumberSubjects();
+}
+function renumberSubjects(){const cards=[...subjectsArea.children];subjectCount=cards.length;cards.forEach((card,i)=>card.querySelector('.subject-head label').textContent='المادة '+(i+1));document.getElementById('addSubject').disabled=subjectCount>=3;}
+function fillTemplate(){
+ document.getElementById('outDate').textContent=document.getElementById('inpDate').value||'---';
+ document.getElementById('outLevel').textContent=document.getElementById('inpLevel').value.trim()||'---';
+ const output=document.getElementById('subjectsOutput');output.replaceChildren();let added=0;
+ [...subjectsArea.children].forEach(card=>{const name=card.querySelector('.subjectName').value;const content=card.querySelector('.subjectContentInput').value.trim();if(!content)return;
+ const block=document.createElement('div');block.className='subject-block';const title=document.createElement('div');title.className='subject-title';title.textContent=name==='العربية'?'اللغة العربية':name==='الفرنسية'?'اللغة الفرنسية':'اللغة الإنجليزية';
+ const body=document.createElement('div');body.className='subject-content';body.textContent=content;body.dir=name==='العربية'?'rtl':'ltr';body.style.textAlign=name==='العربية'?'right':'left';block.append(title,body);output.appendChild(block);added++;
+ });
+ if(!added){const empty=document.createElement('div');empty.className='empty-preview';empty.textContent='أضف مضمون مادة واحدة على الأقل لعرضه هنا.';output.appendChild(empty);}
+}
+async function makeImage(){fillTemplate();if(!window.html2canvas){throw new Error('تعذر تحميل أداة إنشاء الصورة. تحقق من اتصال الإنترنت ثم أعد المحاولة.');}return await html2canvas(document.getElementById('templateBox'),{scale:3,backgroundColor:null,useCORS:true});}
+function saveCanvas(canvas){const link=document.createElement('a');link.download='بطاقة-الدرس.jpg';link.href=canvas.toDataURL('image/jpeg',0.96);link.click();}
+document.getElementById('addSubject').addEventListener('click',addSubject);
+document.getElementById('updatePreview').addEventListener('click',fillTemplate);
+document.getElementById('downloadImage').addEventListener('click',async()=>{try{saveCanvas(await makeImage());}catch(e){alert(e.message||'تعذر إنشاء الصورة.');}});
+document.getElementById('shareImage').addEventListener('click',async()=>{
+ const button=document.getElementById('shareImage');button.disabled=true;button.textContent='جارٍ تجهيز الصورة…';
+ try{const canvas=await makeImage();const blob=await new Promise(resolve=>canvas.toBlob(resolve,'image/jpeg',0.96));if(!blob)throw new Error('تعذر تجهيز ملف الصورة.');const file=new File([blob],'بطاقة-الدرس.jpg',{type:'image/jpeg'});
+ if(navigator.canShare&&navigator.canShare({files:[file]})){await navigator.share({files:[file],title:'بطاقة الدرس',text:'بطاقة الدرس'});}
+ else{saveCanvas(canvas);document.getElementById('shareHint').textContent='متصفحك لا يدعم مشاركة ملف الصورة مباشرة. تم تنزيل الصورة؛ افتح WhatsApp وأرفقها من معرض الصور.';window.open('https://wa.me/?text='+encodeURIComponent('أرفقت صورة بطاقة الدرس. يرجى فتح الصورة وطباعتها.'),'_blank','noopener');}
+ }catch(e){if(e.name!=='AbortError')alert(e.message||'تعذرت المشاركة. يمكنك تحميل الصورة ثم إرسالها يدوياً.');}
+ finally{button.disabled=false;button.textContent='مشاركة الصورة';}
+});
+document.getElementById('printPage').addEventListener('click',()=>{fillTemplate();window.print();});
+if('serviceWorker'in navigator&&location.protocol.startsWith('http')){window.addEventListener('load',()=>navigator.serviceWorker.register('./sw.js').catch(()=>{}));}
+addSubject();
+</script>
+</body>
+</html>
